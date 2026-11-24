@@ -11,18 +11,6 @@ export default function computeEmotionStats(moods: readonly Mood[]) {
     points.reduce((sum, point) => sum + point.valence * point.count, 0) / count;
   const meanArousal =
     points.reduce((sum, point) => sum + point.arousal * point.count, 0) / count;
-  const valenceSpread = Math.sqrt(
-    points.reduce(
-      (sum, point) => sum + point.count * (point.valence - meanValence) ** 2,
-      0,
-    ) / count,
-  );
-  const arousalSpread = Math.sqrt(
-    points.reduce(
-      (sum, point) => sum + point.count * (point.arousal - meanArousal) ** 2,
-      0,
-    ) / count,
-  );
   const quadrantCounts = {
     "Pleasant, high energy": 0,
     "Pleasant, low energy": 0,
@@ -47,8 +35,6 @@ export default function computeEmotionStats(moods: readonly Mood[]) {
     distribution: {
       meanValence,
       meanArousal,
-      valenceSpread,
-      arousalSpread,
       quadrants: Object.entries(quadrantCounts).map(([label, total]) => ({
         label,
         proportion: total / count,

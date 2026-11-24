@@ -76,39 +76,42 @@ export default function EmotionCircumplexForPeriod({
           <p>
             <strong>Mean valence</strong>:{" "}
             {twoDecimalPlacesFormatter.format(distribution.meanValence)}
+            {previousDistribution && (
+              <>
+                {" "}
+                <small>
+                  (
+                  {formatChange(
+                    distribution.meanValence - previousDistribution.meanValence,
+                  )}{" "}
+                  from previous period)
+                </small>
+              </>
+            )}
             <br />
             <strong>Mean arousal</strong>:{" "}
             {twoDecimalPlacesFormatter.format(distribution.meanArousal)}
-            <br />
-            <strong>Valence spread</strong>:{" "}
-            {twoDecimalPlacesFormatter.format(distribution.valenceSpread)}
-            <br />
-            <strong>Arousal spread</strong>:{" "}
-            {twoDecimalPlacesFormatter.format(distribution.arousalSpread)}
+            {previousDistribution && (
+              <>
+                {" "}
+                <small>
+                  (
+                  {formatChange(
+                    distribution.meanArousal - previousDistribution.meanArousal,
+                  )}{" "}
+                  from previous period)
+                </small>
+              </>
+            )}
           </p>
-          {previousDistribution ? (
-            <p>
-              <strong>Valence change from previous period</strong>:{" "}
-              {formatChange(
-                distribution.meanValence - previousDistribution.meanValence,
-              )}
-              <br />
-              <strong>Arousal change from previous period</strong>:{" "}
-              {formatChange(
-                distribution.meanArousal - previousDistribution.meanArousal,
-              )}
-            </p>
-          ) : (
+          {!previousDistribution && (
             <p>No emotion matches in the previous period to compare.</p>
           )}
           <p>
-            Means, spread, and quadrant balance are weighted by the number of
-            entries mentioning each emotion. Each emotion counts once per entry;
-            entries with no matches are excluded. Valence ranges from -1
-            (unpleasant) to +1 (pleasant), and arousal from -1 (low energy) to
-            +1 (high energy). Spread is the population standard deviation:
-            higher values indicate more varied emotion words, not necessarily
-            changes over time.
+            Means and quadrant balance are weighted by the number of entries
+            mentioning each emotion. Each emotion counts once per entry; entries
+            with no matches are excluded. Valence ranges from -1 (unpleasant) to
+            +1 (pleasant), and arousal from -1 (low energy) to +1 (high energy).
           </p>
           <EmotionCircumplexChart
             points={points}

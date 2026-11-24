@@ -57,8 +57,10 @@ describe("EmotionCircumplexForPeriod", () => {
     expect(markup).toContain("<title>Happy: 1 entry</title>");
     expect(markup).toContain("<strong>Mean valence</strong>: 0.85");
     expect(markup).toContain("<strong>Mean arousal</strong>: 0.12");
-    expect(markup).toContain("<strong>Valence spread</strong>: 0.00");
-    expect(markup).toContain("<strong>Arousal spread</strong>: 0.00");
+    expect(markup).not.toContain("Valence spread");
+    expect(markup).not.toContain("Arousal spread");
+    expect(markup).not.toContain("population standard deviation");
+    expect(markup).not.toContain("from previous period");
     expect(markup).toContain(
       "No emotion matches in the previous period to compare.",
     );
@@ -88,8 +90,6 @@ describe("EmotionCircumplexForPeriod", () => {
     ]);
     expect(markup).toContain("<strong>Mean valence</strong>: 0.76");
     expect(markup).toContain("<strong>Mean arousal</strong>: 0.30");
-    expect(markup).toContain("<strong>Valence spread</strong>: 0.13");
-    expect(markup).toContain("<strong>Arousal spread</strong>: 0.25");
     expect(markup).toContain(
       "<strong>Match coverage</strong>: 66.7% (2 of 3 entries)",
     );
@@ -159,10 +159,10 @@ describe("EmotionCircumplexForPeriod", () => {
       },
     ]);
     expect(markup).toContain(
-      "<strong>Valence change from previous period</strong>: +0.27",
+      "<strong>Mean valence</strong>: 0.85 <small>(+0.27 from previous period)</small>",
     );
     expect(markup).toContain(
-      "<strong>Arousal change from previous period</strong>: -0.53",
+      "<strong>Mean arousal</strong>: 0.12 <small>(-0.53 from previous period)</small>",
     );
     expect(markup).toContain(
       "<strong>Match coverage</strong>: 100.0% (1 of 1 entries)",
@@ -191,10 +191,10 @@ describe("EmotionCircumplexForPeriod", () => {
       new Date("2024-09-01T00:00:00.000Z"),
     );
     expect(markup).toContain(
-      "<strong>Valence change from previous period</strong>: +0.27",
+      "<strong>Mean valence</strong>: 0.85 <small>(+0.27 from previous period)</small>",
     );
     expect(markup).toContain(
-      "<strong>Arousal change from previous period</strong>: -0.53",
+      "<strong>Mean arousal</strong>: 0.12 <small>(-0.53 from previous period)</small>",
     );
   });
 
@@ -214,10 +214,10 @@ describe("EmotionCircumplexForPeriod", () => {
     expect(markup).toContain("<strong>Mean valence</strong>: 0.00");
     expect(markup).toContain("<strong>Mean arousal</strong>: 0.00");
     expect(markup).toContain(
-      "<strong>Valence change from previous period</strong>: 0.00",
+      "<strong>Mean valence</strong>: 0.00 <small>(0.00 from previous period)</small>",
     );
     expect(markup).toContain(
-      "<strong>Arousal change from previous period</strong>: 0.00",
+      "<strong>Mean arousal</strong>: 0.00 <small>(0.00 from previous period)</small>",
     );
     expect(markup).toContain("<p><strong>On an axis</strong>: 100.0%");
     expect(markup.match(/fill-opacity="0"/g)).toHaveLength(4);

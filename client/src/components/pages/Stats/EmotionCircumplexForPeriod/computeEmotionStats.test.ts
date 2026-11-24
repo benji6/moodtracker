@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import computeEmotionStats from "./computeEmotionStats";
 
 describe("computeEmotionStats", () => {
-  it("uses the same entry weights for means and population spread", () => {
+  it("weights means by entry counts and excludes unmatched entries", () => {
     const stats = computeEmotionStats([
       { mood: 5, description: "happy", exploration: "happy happiness" },
       { mood: 5, exploration: "happy excited" },
@@ -13,8 +13,6 @@ describe("computeEmotionStats", () => {
     expect(stats.coverage).toBeCloseTo(2 / 3);
     expect(stats.distribution?.meanValence).toBeCloseTo(0.76);
     expect(stats.distribution?.meanArousal).toBeCloseTo(0.89 / 3);
-    expect(stats.distribution?.valenceSpread).toBeCloseTo(0.127279);
-    expect(stats.distribution?.arousalSpread).toBeCloseTo(0.249844);
   });
 
   it("weights all four quadrants and keeps axis matches separate", () => {
@@ -33,7 +31,7 @@ describe("computeEmotionStats", () => {
     ]);
   });
 
-  it("reports zero means and spread for repeated neutral matches", () => {
+  it("reports zero means for repeated neutral matches", () => {
     const { distribution } = computeEmotionStats([
       { mood: 5, exploration: "neutral" },
       { mood: 5, exploration: "neutrality" },
@@ -41,8 +39,6 @@ describe("computeEmotionStats", () => {
     expect(distribution).toMatchObject({
       meanValence: 0,
       meanArousal: 0,
-      valenceSpread: 0,
-      arousalSpread: 0,
     });
   });
 
